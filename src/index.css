@@ -1,0 +1,152 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --font-display: "Outfit", ui-sans-serif, system-ui, sans-serif;
+    --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+    --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+    --font-arabic: "Amiri", "Traditional Arabic", serif;
+
+    /* High-contrast translucent surfaces without backdrop-filter over WebGL */
+    --surface-canvas: #dbeafe;
+    --surface-panel: rgba(255, 255, 255, 0.84);
+    --surface-panel-strong: rgba(255, 255, 255, 0.94);
+    --surface-subtle: rgba(241, 245, 249, 0.82);
+    --surface-border: rgba(15, 23, 42, 0.11);
+    --surface-border-strong: rgba(15, 23, 42, 0.2);
+
+    --text-primary: #0f172a;
+    --text-secondary: #334155;
+    --text-muted: #475569;
+
+    --accent-primary: #0284c7;
+    --accent-primary-hover: #0369a1;
+    --accent-soft: rgba(2, 132, 199, 0.12);
+    --accent-islamic: #0f766e;
+    --accent-islamic-soft: rgba(15, 118, 110, 0.12);
+  }
+
+  .dark {
+    --surface-canvas: #0b1120;
+    --surface-panel: rgba(15, 23, 42, 0.78);
+    --surface-panel-strong: rgba(15, 23, 42, 0.92);
+    --surface-subtle: rgba(30, 41, 59, 0.72);
+    --surface-border: rgba(148, 163, 184, 0.18);
+    --surface-border-strong: rgba(148, 163, 184, 0.3);
+
+    --text-primary: #f8fafc;
+    --text-secondary: #cbd5e1;
+    --text-muted: #94a3b8;
+
+    --accent-primary: #38bdf8;
+    --accent-primary-hover: #7dd3fc;
+    --accent-soft: rgba(56, 189, 248, 0.16);
+    --accent-islamic: #2dd4bf;
+    --accent-islamic-soft: rgba(45, 212, 191, 0.16);
+  }
+
+  html {
+    font-family: var(--font-sans);
+    background-color: var(--surface-canvas);
+    color: var(--text-primary);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    min-height: 100vh;
+    overflow-x: hidden;
+    background-color: var(--surface-canvas);
+    color: var(--text-primary);
+    transition: background-color 280ms ease, color 220ms ease;
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-mono-num {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.font-arabic {
+  font-family: var(--font-arabic);
+}
+
+.weather-panel {
+  background-color: var(--surface-panel);
+  border: 1px solid var(--surface-border);
+  box-shadow: 0 10px 30px -18px rgba(15, 23, 42, 0.28);
+  transition: background-color 240ms ease, border-color 240ms ease;
+}
+
+.dark .weather-panel {
+  box-shadow: 0 14px 34px -20px rgba(0, 0, 0, 0.65);
+}
+
+.weather-panel-strong {
+  background-color: var(--surface-panel-strong);
+  border: 1px solid var(--surface-border);
+}
+
+.weather-subtle {
+  background-color: var(--surface-subtle);
+  border: 1px solid var(--surface-border);
+}
+
+/* Smooth fade-in view transition */
+@keyframes panelEnter {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-panel-enter {
+  animation: panelEnter 240ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-panel-enter {
+    animation: none;
+  }
+  * {
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Subtle horizontal scrollbar for hourly strip */
+.thin-scroll::-webkit-scrollbar {
+  height: 6px;
+  width: 6px;
+}
+
+.thin-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.thin-scroll::-webkit-scrollbar-thumb {
+  background: rgba(100, 116, 139, 0.35);
+  border-radius: 9999px;
+}
+
+.dark .thin-scroll::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.28);
+}
+
+/* Semantic range/focus styling */
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible {
+  outline: 2px solid var(--accent-primary);
+  outline-offset: 2px;
+}

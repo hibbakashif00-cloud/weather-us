@@ -1,0 +1,6 @@
+{
+  "name": "Weather Us",
+  "description": "Interactive 3D weather forecast application with dynamic atmospheric scenes, dark and light themes, weekly forecasts, and a dedicated Islamic prayer times and Hijri calendar tab.",
+  "requestFramePermissions": ["geolocation"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
